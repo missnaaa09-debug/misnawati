@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6558e8">
+<title>Ceria Calistung — Belajar Jadi Seru!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--purple:#6558e8;--pink:#ff719b;--yellow:#ffd166;--mint:#65d6b2;--ink:#29264b;--muted:#77758f;--paper:#fff;--bg:#f7f6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+header{padding:18px clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:#ffffffd9;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+.brand{display:flex;gap:11px;align-items:center;font-size:1.25rem;font-weight:900}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--purple),#a58cff);display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 8px 20px #6558e844}
+.pill{background:#f0eeff;color:var(--purple);border-radius:30px;padding:9px 15px;font-weight:800;font-size:.85rem}
+main{max-width:1180px;margin:auto;padding:30px 22px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(28px,5vw,58px);background:linear-gradient(115deg,#6558e8,#8879f5 65%,#a99cff);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:270px;box-shadow:0 18px 40px #6558e833}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff18}.hero:before{width:260px;height:260px;right:13%;top:-150px}.hero:after{width:180px;height:180px;right:-35px;bottom:-100px}
+.hero-copy{position:relative;z-index:1;max-width:610px}.eyebrow{font-weight:900;letter-spacing:1.5px;text-transform:uppercase;font-size:.75rem;color:#e9e5ff}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0}.hero p{font-size:1.05rem;line-height:1.7;color:#eeecff;max-width:520px}.hero-art{font-size:clamp(6rem,14vw,10rem);filter:drop-shadow(0 15px 8px #34258a44);animation:bob 3s ease-in-out infinite;z-index:1}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 2px 16px}.section-head h2{margin:0;font-size:1.45rem}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.learn-card{background:white;border:1px solid #eeecf8;border-radius:23px;padding:22px;box-shadow:0 8px 24px #34258a08;transition:.25s;cursor:pointer;position:relative;overflow:hidden}.learn-card:hover{transform:translateY(-6px);box-shadow:0 15px 30px #34258a16}.learn-card .emoji{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-size:2rem;margin-bottom:14px}.learn-card h3{margin:0 0 5px;font-size:1.15rem}.learn-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}.read .emoji{background:#fff0f5}.write .emoji{background:#eef0ff}.count .emoji{background:#e9fbf4}
+.progress-wrap{margin-top:17px;background:#f0eff7;height:8px;border-radius:10px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px;transition:width .5s}.card-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:.78rem;color:var(--muted);font-weight:800}
+.activity{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:25px}.panel{background:white;border:1px solid #eeecf8;border-radius:23px;padding:23px}.panel h3{margin:0 0 15px}.daily{display:flex;align-items:center;gap:14px}.daily-icon{font-size:2.2rem;background:#fff7df;padding:13px;border-radius:17px}.daily p{margin:3px 0;color:var(--muted);font-size:.88rem}.stat{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.stat strong{font-size:1.3rem;color:var(--purple)}
+button{font:inherit;border:0;cursor:pointer;font-weight:900;transition:.2s}.primary{background:var(--purple);color:white;border-radius:14px;padding:12px 18px;box-shadow:0 7px 15px #6558e833}.primary:hover{transform:translateY(-2px);background:#5144d3}.soft{background:#f0eeff;color:var(--purple);padding:10px 15px;border-radius:12px}
+footer{text-align:center;color:#9995b1;font-size:.85rem;padding:25px}
+.modal{position:fixed;inset:0;background:#211d466b;display:none;place-items:center;padding:18px;z-index:10;backdrop-filter:blur(5px)}.modal.show{display:grid;animation:fade .2s}@keyframes fade{from{opacity:0}to{opacity:1}}.dialog{width:min(600px,100%);max-height:90vh;overflow:auto;background:white;border-radius:26px;padding:clamp(20px,4vw,32px);box-shadow:0 25px 80px #211d4644;animation:pop .3s}@keyframes pop{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.dialog-top{display:flex;justify-content:space-between;align-items:center}.close{width:38px;height:38px;border-radius:50%;background:#f2f1f8;font-size:1.2rem}.lesson-title{text-align:center;margin:10px 0 20px}.lesson-title .big{font-size:4rem}.lesson-title h2{margin:4px}.lesson-title p{color:var(--muted);margin:5px}
+.question{background:#f7f6ff;border-radius:20px;padding:22px;text-align:center;margin:16px 0}.question .prompt{font-size:1.1rem;color:var(--muted);font-weight:800}.question .target{font-size:4rem;font-weight:900;color:var(--purple);margin:8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{padding:17px 8px;border:2px solid #eeecf8;background:white;border-radius:16px;font-size:1.5rem;color:var(--ink)}.choice:hover{border-color:var(--purple);background:#f8f7ff}.choice.correct{background:#e8fbf3;border-color:var(--mint)}.choice.wrong{background:#fff0f3;border-color:var(--pink)}
+.feedback{text-align:center;min-height:32px;font-weight:900;margin:14px 0;color:var(--purple)}.lesson-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.write-input{font:900 2rem Nunito;text-align:center;width:100%;padding:13px;border:2px solid #e8e5f8;border-radius:15px;outline:none;color:var(--purple)}.write-input:focus{border-color:var(--purple)}
+.confetti{position:fixed;pointer-events:none;z-index:20;font-size:22px;animation:fall 1.3s ease-out forwards}@keyframes fall{to{transform:translateY(100vh) rotate(500deg);opacity:0}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.activity{grid-template-columns:1fr}.hero-art{font-size:5.5rem}.hero{min-height:230px}.pill{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✿</div> Ceria Calistung</div><div class="pill">⭐ Belajar • Bermain • Bertumbuh</div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Teman belajar si kecil</div><h1>Yuk, belajar sambil bermain! 🎉</h1><p>Petualangan seru mengenal huruf, berlatih menulis, dan berhitung. Sedikit demi sedikit, jadi hebat setiap hari!</p><button class="primary" onclick="startRandom()">Mulai Belajar ✨</button></div><div class="hero-art">🧸</div></section>
+<div class="section-head"><div><h2>Pilih kelas kesukaanmu</h2><p>Ketuk salah satu untuk mulai belajar.</p></div><span class="pill">🌈 Ayo semangat!</span></div>
+<section class="cards">
+<article class="learn-card read" onclick="openLesson('baca')"><div class="emoji">📖</div><h3>Belajar Membaca</h3><p>Kenali huruf, bunyi, dan kata sederhana.</p><div class="progress-wrap"><div class="progress" id="pbaca"></div></div><div class="card-foot"><span>Perkembangan</span><span id="tbaca">0%</span></div></article>
+<article class="learn-card write" onclick="openLesson('tulis')"><div class="emoji">✏️</div><h3>Belajar Menulis</h3><p>Latihan mengenal dan mengetik huruf.</p><div class="progress-wrap"><div class="progress" id="ptulis"></div></div><div class="card-foot"><span>Perkembangan</span><span id="ttulis">0%</span></div></article>
+<article class="learn-card count" onclick="openLesson('hitung')"><div class="emoji">🔢</div><h3>Belajar Berhitung</h3><p>Hitung benda dan jawab soal angka seru.</p><div class="progress-wrap"><div class="progress" id="phitung"></div></div><div class="card-foot"><span>Perkembangan</span><span id="thitung">0%</span></div></article>
+</section>
+<section class="activity"><div class="panel"><h3>🌟 Misi hari ini</h3><div class="daily"><div class="daily-icon">🏆</div><div><b>Kumpulkan 3 bintang!</b><p>Selesaikan latihan untuk mendapatkan bintang.</p></div></div><div class="stat"><span>Total bintang kamu</span><strong>⭐ <span id="stars">0</span></strong></div></div><div class="panel"><h3>💡 Pesan semangat</h3><p style="color:var(--muted);line-height:1.7;margin:0">“Tidak apa-apa jika belum bisa. Terus mencoba, karena setiap latihan membuatmu semakin pintar!”</p><div style="text-align:right;font-size:1.8rem;margin-top:8px">🌻 🐣</div></div></section>
+</main>
+<footer> dibuat dengan 💜 untuk anak-anak hebat · Ceria Calistung</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeLesson()"><div class="dialog"><div class="dialog-top"><span class="pill" id="lessonTag">📚 Latihan</span><button class="close" onclick="closeLesson()" aria-label="Tutup">×</button></div><div class="lesson-title"><div class="big" id="lessonEmoji">📖</div><h2 id="lessonName">Belajar</h2><p id="lessonDesc">Ayo kita mulai!</p></div><div id="exercise"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="lesson-actions"><button class="soft" onclick="closeLesson()">Nanti dulu</button><button class="primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Soal berikutnya →</button></div></div></div>
+<script>
+'use strict';
+const lessons={
+ baca:{name:'Belajar Membaca',emoji:'📖',desc:'Pilih huruf yang sesuai dengan contoh.',items:[
+  {q:'Huruf apakah ini?',target:'A',opts:['A','B','C'],a:'A'},{q:'Huruf apakah ini?',target:'M',opts:['N','M','W'],a:'M'},{q:'Huruf apakah ini?',target:'I',opts:['L','T','I'],a:'I'},{q:'Huruf apakah ini?',target:'B',opts:['D','P','B'],a:'B'},{q:'Huruf apakah ini?',target:'S',opts:['S','Z','C'],a:'S'}]},
+ tulis:{name:'Belajar Menulis',emoji:'✏️',desc:'Perhatikan hurufnya, lalu ketik di kotak.',items:[
+  {q:'Ayo tulis huruf ini!',target:'A',a:'A'},{q:'Ayo tulis huruf ini!',target:'B',a:'B'},{q:'Ayo tulis huruf ini!',target:'C',a:'C'},{q:'Ayo tulis huruf ini!',target:'D',a:'D'},{q:'Ayo tulis huruf ini!',target:'E',a:'E'}]},
+ hitung:{name:'Belajar Berhitung',emoji:'🔢',desc:'Hitung benda dan pilih jawaban yang benar.',items:[
+  {q:'Ada berapa apel?',target:'🍎 🍎',opts:['1','2','3'],a:'2'},{q:'Ada berapa bintang?',target:'⭐ ⭐ ⭐',opts:['2','3','4'],a:'3'},{q:'1 + 1 = ?',target:'1 + 1',opts:['1','2','3'],a:'2'},{q:'2 + 1 = ?',target:'2 + 1',opts:['2','3','4'],a:'3'},{q:'Ada berapa bola?',target:'⚽ ⚽ ⚽ ⚽',opts:['3','4','5'],a:'4'}]}
+};
+let current='',index=0,score=0,answered=false;
+function loadJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+let progress=loadJSON('ceriaProgress',{baca:0,tulis:0,hitung:0});
+let stars=Number(localStorage.getItem('ceriaStars')||0);
+function updateProgress(){['baca','tulis','hitung'].forEach(k=>{const v=Math.min(100,(progress[k]||0)*20);document.getElementById('p'+k).style.width=v+'%';document.getElementById('t'+k).textContent=v+'%'});document.getElementById('stars').textContent=stars}
+function openLesson(type){if(!lessons[type])return;current=type;index=0;score=0;document.getElementById('lessonName').textContent=lessons[type].name;document.getElementById('lessonEmoji').textContent=lessons[type].emoji;document.getElementById('lessonDesc').textContent=lessons[type].desc;document.getElementById('lessonTag').textContent='🌟 Latihan '+lessons[type].name;document.getElementById('modal').classList.add('show');document.getElementById('nextBtn').onclick=nextQuestion;document.getElementById('nextBtn').textContent='Soal berikutnya →';renderQuestion()}
+function renderQuestion(){answered=false;const item=lessons[current].items[index];let html='<div class="question"><div class="prompt"></div><div class="target"></div></div>';const temp=document.createElement('div');temp.innerHTML=html;temp.querySelector('.prompt').textContent=item.q;temp.querySelector('.target').textContent=item.target;
+ if(current==='tulis'){const wrap=document.createElement('div');wrap.innerHTML='<input class="write-input" id="writeAnswer" maxlength="2" autocomplete="off" placeholder="Ketik huruf..."><div style="text-align:center;margin-top:12px"><button class="primary" id="checkWriteBtn">Periksa jawaban ✓</button></div>';temp.appendChild(wrap);}
+ else{const choices=document.createElement('div');choices.className='choices';item.opts.forEach(option=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=option;b.addEventListener('click',()=>checkChoice(b,option));choices.appendChild(b)});temp.appendChild(choices)}
+ const exercise=document.getElementById('exercise');exercise.replaceChildren(...Array.from(temp.childNodes));if(current==='tulis'){document.getElementById('checkWriteBtn').addEventListener('click',checkWrite);document.getElementById('writeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkWrite()});document.getElementById('writeAnswer').focus()}document.getElementById('feedback').textContent='';document.getElementById('nextBtn').style.display='none';}
+function result(ok){answered=true;const f=document.getElementById('feedback');if(ok){score++;f.textContent=['Hebat sekali! 🎉','Pintar! ⭐','Kamu luar biasa! 🥳'][Math.floor(Math.random()*3)];f.style.color='#20a77e';confetti()}else{f.textContent='Belum tepat, tidak apa-apa. Coba soal berikutnya ya! 💪';f.style.color='#ed6590'}document.getElementById('nextBtn').style.display='inline-block'}
+function checkChoice(btn,val){if(answered)return;const ok=val===lessons[current].items[index].a;document.querySelectorAll('.choice').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');result(ok)}
+function checkWrite(){if(answered)return;const input=document.getElementById('writeAnswer');const val=input.value.trim().toUpperCase();if(!val){document.getElementById('feedback').textContent='Yuk, isi dulu jawabannya 😊';input.focus();return}input.disabled=true;result(val===lessons[current].items[index].a)}
+function nextQuestion(){if(!answered)return;index++;if(index>=lessons[current].items.length){progress[current]=Math.max(progress[current]||0,score);stars+=score;try{localStorage.setItem('ceriaProgress',JSON.stringify(progress));localStorage.setItem('ceriaStars',String(stars))}catch(e){}updateProgress();document.getElementById('exercise').innerHTML='<div class="question"><div style="font-size:4rem">🏆</div><h2>Yeay, latihan selesai!</h2><p>Kamu menjawab benar <b>'+score+'</b> dari 5 soal.</p><div style="font-size:2rem">'+('⭐'.repeat(Math.max(1,score)))+'</div></div>';document.getElementById('feedback').textContent='Terus berlatih, kamu hebat!';document.getElementById('nextBtn').textContent='Selesai';document.getElementById('nextBtn').onclick=closeLesson}else renderQuestion()}
+function closeLesson(){document.getElementById('modal').classList.remove('show');document.getElementById('nextBtn').onclick=nextQuestion;document.getElementById('nextBtn').textContent='Soal berikutnya →'}
+function startRandom(){const keys=Object.keys(lessons);openLesson(keys[Math.floor(Math.random()*keys.length)])}
+function confetti(){const icons=['⭐','✨','🎉','💜','🌈'];for(let i=0;i<12;i++){const e=document.createElement('span');e.className='confetti';e.textContent=icons[Math.floor(Math.random()*icons.length)];e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+document.addEventListener('DOMContentLoaded',updateProgress);
+updateProgress();
+</script>
+</body></html>
