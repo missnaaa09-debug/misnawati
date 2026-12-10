@@ -1,2 +1,0 @@
-# misnawati
-aplikasi pembelajaran tk
